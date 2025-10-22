@@ -69,7 +69,32 @@
     <!-- plugins js -->
     <script src="public/js/plugins.js"></script>
     <!-- main js -->
-    <script src="public/js/main.js"></script>
-</body>
+    <script src="public/js/main.js" defer></script>
 
+    <div class="chatbot-container" id="chatbot">
+        <div class="chat-header">
+            <div class="chat-name">
+                <img src="./public/img/chatbot.png" alt="chatbot">
+                <div class="chat-advise">
+                    <h5>TECHNEST BOT</h5>
+                    <p>Sẵn lòng giải đáp mọi thắc mắc</p>
+                </div>
+            </div>
+            <button id="closeChat"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="bot-message">TECHNEST xin kính chào! Cảm ơn anh/chị đã liên hệ tới TECHNEST. Thời gian hỗ trợ, tư vấn, trả lời từ 8h-24h hàng ngày. Hãy gửi cho chúng tôi mọi câu hỏi của quý anh/chị. Trân trọng!</div>
+            <div class="bot-buttons">
+                <button>Tư vấn bán hàng</button>
+                <button>Hỗ trợ kỹ thuật</button>
+                <button>Tra cứu giao hàng/Hỗ trợ khác</button>
+            </div>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="userInput" placeholder="Nhập nội dung ..." autocomplete="off"/>
+            <button id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chat-toggle-btn" id="chatToggle"><i class="fa-solid fa-headset"></i></button>
+</body>
 </html>

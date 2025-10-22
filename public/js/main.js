@@ -95,3 +95,59 @@
 	---------------------------- */
   $(".simpleLens-image").simpleLens({});
 })(jQuery);
+
+//=====CHATBOT=====
+const chatToggle = document.getElementById('chatToggle');
+const chatbot = document.getElementById('chatbot');
+const closeChat = document.getElementById('closeChat');
+const sendBtn = document.getElementById('sendBtn');
+const userInput = document.getElementById('userInput');
+const chatBody = document.getElementById('chatBody');
+
+chatToggle.addEventListener('click', () => {
+  chatbot.style.display = 'flex';
+  chatToggle.style.display = 'none';
+});
+
+closeChat.addEventListener('click', () => {
+  chatbot.style.display = 'none';
+  chatToggle.style.display = 'block';
+});
+
+sendBtn.addEventListener('click', sendMessage);
+userInput.addEventListener('keypress', e => {
+  if (e.key === 'Enter') sendMessage();
+});
+
+function sendMessage() {
+  const message = userInput.value.trim();
+  if (!message) return;
+
+  appendMessage(message, 'user');
+  userInput.value = '';
+  appendMessage('Typing...', 'bot');
+
+  fetch('Controllers/ChatController.php', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+  body: 'message=' + encodeURIComponent(message)
+})
+
+  .then(res => res.json())
+  .then(data => {
+    const typingMsg = chatBody.querySelector('.bot-message:last-child');
+    if (typingMsg) typingMsg.remove();
+    appendMessage(data.reply || "Không có phản hồi.", 'bot');
+  })
+  .catch(() => {
+    appendMessage("Lỗi kết nối tới server.", 'bot');
+  });
+}
+
+function appendMessage(msg, type) {
+  const el = document.createElement('div');
+  el.className = type === 'user' ? 'user-message' : 'bot-message';
+  el.textContent = msg;
+  chatBody.appendChild(el);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}

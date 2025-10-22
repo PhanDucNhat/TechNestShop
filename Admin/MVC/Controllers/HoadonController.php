@@ -65,7 +65,7 @@ class HoaDonController
             $orderDetails = $this->hoadon_model->chitiethoadon($id);
             
             // Khởi tạo TCPDF
-            require_once('C:/xampp/htdocs/TechNest/TCPDF/tcpdf.php');
+            require_once('C:/xampp/htdocs/Project-TechNest/TechNest/TCPDF/tcpdf.php');
             
             // Tạo đối tượng PDF mới
             $pdf = new TCPDF('P', 'mm', 'A4', true, 'UTF-8', false);

@@ -6,7 +6,7 @@ class connection
     {
         $severname = "localhost";
         $username = "root";
-        $password = "";
+        $password = "19052003";
         $db_name = "tech_nest";
 
         $this->conn = new mysqli($severname, $username, $password, $db_name);
@@ -16,4 +16,9 @@ class connection
             die("Connection failed: " . $this->conn->connect_error);
         }
     }
+}
+
+if (!isset($conn)) {
+    $db = new connection();
+    $conn = $db->conn;
 }

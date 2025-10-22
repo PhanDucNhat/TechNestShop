@@ -248,6 +248,22 @@
                             break;
                         }
                         break;
+                        case 'cho':
+                          switch ($act) {
+                              case 'list':
+                                  require_once('MVC/Views/cho/index.php');
+                                  break;
+                              case 'add':
+                                  require_once('MVC/Views/cho/addFaq.php');
+                                  break;
+                              case 'edit':
+                                  require_once('MVC/Views/cho/editFaq.php');
+                                  break;
+                              default:
+                                  require_once('MVC/Views/cho/index.php');
+                                  break;
+                          }
+                          break;
                     }
                   }
                 }

@@ -7,7 +7,7 @@ class Connection
     {
         $severname = "localhost";
         $username = "root";
-        $password = "";
+        $password = "19052003";
         $db_name = "tech_nest";
         $this->conn = new mysqli($severname, $username, $password, $db_name);
         $this->conn->set_charset("utf8");
