@@ -1,8 +1,7 @@
 <?php
 header('Content-Type: text/plain');
-require_once 'Admin/MVC/Models/connection.php'; // đường dẫn đến file connection của bạn
+require_once 'Admin/MVC/Models/connection.php';
 
-// Kết nối cơ sở dữ liệu
 $db = new connection();
 $conn = $db->conn;
 
@@ -14,11 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // ✅ B1: TÌM TRONG BẢNG FAQ (ưu tiên trước)
     $message = strtolower($userMessage);
     $escapedMsg = $conn->real_escape_string($message);
 
-    // So khớp với cột từ khóa hoặc câu hỏi có chứa từ người dùng
     $sql = "
         SELECT * FROM faq 
         WHERE tukhoa LIKE '%$escapedMsg%' 
@@ -30,11 +27,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($result && $result->num_rows > 0) {
         $row = $result->fetch_assoc();
-        echo $row['traloi']; // ✅ Trả về câu trả lời từ DB
+        echo $row['traloi'];
         exit;
     }
 
-    // ✅ B2: KHÔNG CÓ TRONG FAQ → GỌI COHERE
     $apiKey = 'qWloD2bVNM2oluBpqSjCNrvlC4odNo1hBQ61ZExy';
     $data = [
         'model' => 'command',
@@ -64,7 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo "Hmm, tôi không tìm thấy câu trả lời phù hợp. Thử lại nhé?";
     }
 
-    // ✅ B3 (tùy chọn): Lưu câu hỏi chưa có vào bảng tn_cho để admin xem sau
     $sessionId = session_id() ?: uniqid('chat_', true);
     $checkUser = $conn->prepare("SELECT id_ndchat FROM nd_chat WHERE phien = ?");
     $checkUser->bind_param("s", $sessionId);
@@ -81,7 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id_ndchat = $row['id_ndchat'];
     }
 
-    // Lưu câu hỏi vào tn_cho
     $stmt2 = $conn->prepare("INSERT INTO tn_cho (id_ndchat, cauhoi) VALUES (?, ?)");
     $stmt2->bind_param("is", $id_ndchat, $userMessage);
     $stmt2->execute();

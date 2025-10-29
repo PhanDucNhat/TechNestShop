@@ -63,14 +63,12 @@
        <i class="fas fa-fw fa-table"></i>
        <span>Quản lý khuyến mãi</span></a>
    </li>
-
-   <li class="nav-item">
-      <a class="nav-link" href="?mod=cho">
-        <i class="fas fa-fw fa-table"></i>
-        <span>Quản lý chatbot</span>
-      </a>
-    </li>
-
+     <li class="nav-item">
+       <a class="nav-link" href="?mod=chatbot">
+         <i class="fas fa-fw fa-table"></i>
+         <span>Quản lý chatbot</span></a>
+     </li>
+     
    <!-- Sidebar Toggler (Sidebar) -->
    <div class="text-center d-none d-md-inline">
      <button class="rounded-circle border-0" id="sidebarToggle"></button>

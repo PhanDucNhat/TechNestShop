@@ -100,6 +100,28 @@
                           break;
                       }
                       break;
+                    case 'chatbot':
+                      switch ($act) {
+                        case 'list':
+                          require_once('MVC/views/chatbot/list.php');
+                          break;
+                        case 'add':
+                          require_once('MVC/views/chatbot/add.php');
+                          break;
+                        case 'edit':
+                          require_once('MVC/views/chatbot/edit.php');
+                          break;
+                        case 'pending':
+                          require_once('MVC/views/chatbot/pending.php');
+                          break;
+                        case 'history':
+                          require_once('MVC/views/chatbot/history.php');
+                          break;
+                        default:
+                          require_once('MVC/views/chatbot/list.php');
+                          break;
+                      }
+                      break;
                     case 'sanpham':
                       switch ($act) {
                         case 'list':
@@ -248,22 +270,6 @@
                             break;
                         }
                         break;
-                        case 'cho':
-                          switch ($act) {
-                              case 'list':
-                                  require_once('MVC/Views/cho/index.php');
-                                  break;
-                              case 'add':
-                                  require_once('MVC/Views/cho/addFaq.php');
-                                  break;
-                              case 'edit':
-                                  require_once('MVC/Views/cho/editFaq.php');
-                                  break;
-                              default:
-                                  require_once('MVC/Views/cho/index.php');
-                                  break;
-                          }
-                          break;
                     }
                   }
                 }

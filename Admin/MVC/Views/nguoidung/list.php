@@ -6,6 +6,7 @@
     <strong>Thông báo</strong> <?= $_COOKIE['msg'] ?>
   </div>
 <?php } ?>
+<hr>
 <table class="table table-bordered" id="dataTable" cellspacing="0">
   <thead>
     <tr>

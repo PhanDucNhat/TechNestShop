@@ -94,6 +94,42 @@ if (isset($_SESSION['isLogin_Admin']) && $_SESSION['isLogin_Admin'] == true) {
                     break;
             }
             break;
+        case 'chatbot':
+            require_once('MVC/Controllers/ChatbotAdminController.php');
+            $controller_obj = new ChatbotAdminController();
+            switch ($act) {
+                case 'list':
+                    $controller_obj->list();
+                    break;
+                case 'add':
+                    $controller_obj->list();
+                    break;
+                case 'store':
+                    $controller_obj->store();
+                    break;
+                case 'edit':
+                    $controller_obj->edit();
+                    break;
+                case 'update':
+                    $controller_obj->update();
+                    break;
+                case 'delete':
+                    $controller_obj->delete();
+                    break;
+                case 'pending':
+                    $controller_obj->pending();
+                    break;
+                case 'reply':
+                    $controller_obj->reply();
+                    break;
+                case 'history':
+                    $controller_obj->history();
+                    break;
+                default:
+                    $controller_obj->list();
+                    break;
+            }
+            break;
         case 'sanpham':
             require_once('MVC/Controllers/SanphamController.php');
             $controller_obj = new SanphamController();
